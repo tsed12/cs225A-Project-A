@@ -1,0 +1,123 @@
+<?xml version="1.0" ?>
+<world name="demo_world" gravity="0.0 0.0 -9.81">
+
+    <robot name="rizon4s">
+        <model dir="~/OpenSai/config_folder/robot_files" path="Rizon4s_Grav.urdf" name="Rizon4s" />
+    </robot>
+
+    <static_object name="Floor">
+        <origin xyz="0.0 0.0 -0.05" rpy="0 0 0" />
+        <visual>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+            <geometry>
+                <box size="5.0 5.0 0.1" />
+            </geometry>
+            <material name="material_blue">
+                <color rgba="0.0 0.1 0.5 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+            <geometry>
+                <box size="5.0 5.0 0.1" />
+            </geometry>
+        </collision>
+    </static_object>
+
+    <dynamic_object name="Ball">
+        <origin xyz="0.3 0.5 0.4" rpy="0 0 0" />
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+            <mass value="0.2" />
+            <inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+            <geometry>
+                <sphere radius="0.03" />
+            </geometry>
+            <material name="material_green">
+                <color rgba="0.1 0.5 0.1 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+            <geometry>
+                <sphere radius="0.03" />
+            </geometry>
+        </collision>
+    </dynamic_object>
+
+    <static_object name="Hoop_Nearest">
+        <origin xyz="2.0 -0.5 1.7" rpy="0 0 0" />
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.5 0.5 0.05" />
+            </geometry>
+            <material name="hoop_blue">
+                <color rgba="0.0 0.3 0.9 1.0" />
+            </material>
+        </visual>
+    </static_object>
+
+    <static_object name="Hoop_MidRange">
+        <origin xyz="3.0 -0.5 1.85" rpy="0 0 0" />
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.5 0.5 0.05" />
+            </geometry>
+            <material name="hoop_green">
+                <color rgba="0.1 0.8 0.1 1.0" />
+            </material>
+        </visual>
+    </static_object>
+
+    <static_object name="Hoop_Farthest">
+        <origin xyz="4.2 -0.5 1.8" rpy="0 0 0" />
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.5 0.5 0.05" />
+            </geometry>
+            <material name="hoop_red">
+                <color rgba="0.9 0.1 0.1 1.0" />
+            </material>
+        </visual>
+    </static_object>
+
+    <!--<light name="light1" type="directional">
+        <position xyz="4.0 -4.0 5.0" />
+        <lookat xyz="2.5 -0.5 1.0" />
+    </light>
+
+    <light name="light2" type="directional">
+        <position xyz="4.0 4.0 5.0" />
+        <lookat xyz="2.5 -0.5 1.0" />
+    </light>-->
+
+<light name="light1" type="directional">
+    <position xyz="4.0 -4.0 5.0" />
+    <lookat xyz="0.0 0.0 0.8" />
+</light>
+
+<light name="light2" type="directional">
+    <position xyz="4.0 4.0 5.0" />
+    <lookat xyz="0.0 0.0 0.8" />
+</light>
+
+    <!--<camera name="camera_fixed">
+        <position xyz="4.5 -3.5 3.0" />
+        <vertical xyz="0.0 0.0 1.0" />
+        <lookat xyz="2.0 -0.5 1.0" />
+    </camera>-->
+
+
+<camera name="camera_front">
+    <position xyz="3.0 0.0 1.5" /> 
+    <vertical xyz="0.0 0.0 1.0" />
+    <lookat xyz="0.0 0.0 1.0" />
+</camera>
+
+</world>
